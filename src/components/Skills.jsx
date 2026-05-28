@@ -1,108 +1,103 @@
 
+import { motion } from "framer-motion";
+import {
+  FaReact,
+  FaNodeJs,
+  FaGitAlt,
+  FaJava,
+  FaPython,
+} from "react-icons/fa";
+import { SiTailwindcss, SiMongodb, SiExpress, SiCplusplus } from "react-icons/si";
+
 function Skills() {
-  const skills = [
-    // Frontend
-    { name: "HTML", level: 95 },
-    { name: "CSS", level: 92 },
-    { name: "Bootstrap", level: 85 },
-    { name: "Tailwind CSS", level: 93 },
-    { name: "JavaScript", level: 92 },
-    { name: "React.js", level: 90 },
-    { name: "Next.js", level: 80 },
-
-    // Backend
-    { name: "Node.js", level: 85 },
-    { name: "Express.js", level: 83 },
-    { name: "REST APIs", level: 85 },
-
-    // Database
-    { name: "MongoDB", level: 82 },
-    { name: "MySQL", level: 80 },
-
-    // Programming Languages
-    { name: "C++", level: 85 },
-    { name: "Java", level: 82 },
-    { name: "Python", level: 78 },
-
-    // CS Core
-    { name: "Data Structures (DSA)", level: 80 },
-    { name: "OOP Concepts", level: 85 },
-    { name: "Algorithms", level: 78 },
-
-    // Tools & Platforms
-    { name: "Git", level: 85 },
-    { name: "GitHub", level: 88 },
-    { name: "VS Code", level: 95 },
-    { name: "IntelliJ IDEA", level: 80 },
-    { name: "CodeBlocks", level: 80 },
-    { name: "Postman (API Testing)", level: 85 },
-
-    // Design & UI/UX
-    { name: "Figma", level: 80 },
-    { name: "UI/UX Design", level: 82 },
-
-    // Networking
-    { name: "Computer Networking", level: 78 },
-    { name: "Cisco Packet Tracer", level: 80 },
-    { name: "VLAN Configuration", level: 75 },
-
-    // Other
-    { name: "Problem Solving", level: 85 },
-    { name: "Team Work", level: 88 },
+  const categories = [
+    {
+      title: "Frontend",
+      icon: <FaReact className="text-blue-400 text-2xl" />,
+      skills: ["HTML", "CSS", "JavaScript", "React", "Tailwind CSS", "Next.js"],
+    },
+    {
+      title: "Backend",
+      icon: <FaNodeJs className="text-green-500 text-2xl" />,
+      skills: ["Node.js", "Express.js", "REST APIs", "MongoDB", "MySQL"],
+    },
+    {
+      title: "Programming",
+      icon: <FaPython className="text-yellow-400 text-2xl" />,
+      skills: ["C++", "Java", "Python", "OOP", "DSA", "Algorithms"],
+    },
+    {
+      title: "Tools",
+      icon: <FaGitAlt className="text-orange-500 text-2xl" />,
+      skills: ["Git", "GitHub", "VS Code", "Postman", "IntelliJ IDEA"],
+    },
+    {
+      title: "Web Development",
+      icon: <SiTailwindcss className="text-cyan-400 text-2xl" />,
+      skills: [
+        "Responsive UI",
+        "Component Design",
+        "API Integration",
+        "Full Stack Apps",
+      ],
+    },
+    {
+      title: "Networking",
+      icon: <SiMongodb className="text-green-400 text-2xl" />,
+      skills: [
+        "Networking Basics",
+        "Cisco Packet Tracer",
+        "VLAN Setup",
+        "IP Addressing",
+      ],
+    },
   ];
 
   return (
-    <section
-      id="skills"
-      className="min-h-screen bg-black text-white py-24 px-6"
-    >
+    <section id="skills" className="bg-black text-white py-24 px-6">
       <div className="max-w-7xl mx-auto">
 
         {/* HEADING */}
         <div className="text-center mb-16">
-          <p className="text-blue-400 uppercase tracking-[6px] text-sm mb-3">
-            Skills
-          </p>
-
           <h2 className="text-4xl md:text-6xl font-bold">
-            My <span className="text-blue-400">Technical Skills</span>
+            My <span className="text-blue-400">Skills</span>
           </h2>
-
           <p className="text-gray-400 mt-4 max-w-2xl mx-auto">
-            Full-stack development, backend APIs, databases, networking,
-            AI basics, and modern development tools including Postman, Git,
-            and professional IDEs.
+            Modern full-stack development, AI basics, networking, and
+            professional tools experience.
           </p>
         </div>
 
         {/* GRID */}
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
 
-          {skills.map((skill, index) => (
-            <div
+          {categories.map((cat, index) => (
+            <motion.div
               key={index}
-              className="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-lg hover:border-blue-500/40 transition"
+              whileHover={{ scale: 1.05 }}
+              transition={{ duration: 0.3 }}
+              className="p-6 rounded-2xl bg-gradient-to-br from-white/10 to-white/5 border border-white/10 shadow-lg hover:shadow-blue-500/20 hover:border-blue-500"
             >
-
-              {/* TOP */}
-              <div className="flex justify-between mb-2">
-                <span className="text-white font-semibold">
-                  {skill.name}
-                </span>
-                <span className="text-blue-400">
-                  {skill.level}%
-                </span>
+              {/* HEADER */}
+              <div className="flex items-center gap-3 mb-4">
+                {cat.icon}
+                <h3 className="text-xl font-bold">{cat.title}</h3>
               </div>
 
-              {/* BAR */}
-              <div className="w-full bg-white/10 rounded-full h-2">
-                <div
-                  className="bg-blue-500 h-2 rounded-full transition-all duration-500"
-                  style={{ width: `${skill.level}%` }}
-                ></div>
-              </div>
-            </div>
+              {/* SKILLS */}
+              <ul className="space-y-2 text-gray-300">
+                {cat.skills.map((skill, i) => (
+                  <li
+                    key={i}
+                    className="hover:text-blue-400 transition cursor-default"
+                  >
+                    • {skill}
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
           ))}
+
         </div>
       </div>
     </section>

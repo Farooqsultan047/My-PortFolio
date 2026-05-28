@@ -1,7 +1,7 @@
+
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import profile from "../assets/profile.png";
-
 
 function Hero() {
   const texts = [
@@ -24,11 +24,11 @@ function Hero() {
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center justify-center bg-gradient-to-r from-black via-gray-900 to-black text-white px-6"
+      className="min-h-screen flex items-center justify-center bg-gradient-to-r from-black via-gray-900 to-black text-white px-6 py-20"
     >
-      <div className="flex flex-col md:flex-row items-center gap-12 max-w-6xl w-full">
+      <div className="max-w-6xl w-full flex flex-col-reverse md:flex-row items-center gap-12">
 
-        {/* LEFT TEXT */}
+        {/* LEFT CONTENT */}
         <motion.div
           initial={{ opacity: 0, x: -80 }}
           animate={{ opacity: 1, x: 0 }}
@@ -37,37 +37,46 @@ function Hero() {
         >
           <h1 className="text-4xl md:text-6xl font-bold leading-tight">
             Hi, I'm{" "}
-            <span className="text-blue-400">Farooq Sultan</span>
+            <span className="text-blue-400">
+              Farooq Sultan
+            </span>
           </h1>
 
-          {/* Animated TEXT */}
-          <h2 className="text-xl md:text-2xl mt-4 text-gray-300 h-8 font-medium">
+          {/* Animated Text */}
+          <h2 className="text-xl md:text-2xl mt-4 text-gray-300 font-medium h-8">
             {texts[index]}
           </h2>
 
-          <p className="mt-5 text-gray-400 leading-relaxed">
+          {/* Description */}
+          <p className="mt-6 text-gray-400 leading-relaxed max-w-xl">
             I build modern full-stack applications and AI-powered systems
-            using React, Node.js and modern web technologies.
+            using React, Node.js, and modern web technologies.
           </p>
 
-          {/* BUTTONS */}
+          {/* Buttons */}
           <div className="mt-8 flex flex-wrap gap-4 justify-center md:justify-start">
 
             <a
               href="#projects"
-              className="bg-blue-500 px-6 py-3 rounded-full hover:bg-blue-600 transition shadow-lg"
+              className="bg-blue-500 px-6 py-3 rounded-full hover:bg-blue-600 transition duration-300 shadow-lg"
             >
               View Projects
             </a>
 
             <a
               href="#contact"
-              className="border border-white px-6 py-3 rounded-full hover:bg-white hover:text-black transition"
+              className="border border-white px-6 py-3 rounded-full hover:bg-white hover:text-black transition duration-300"
             >
               Contact Me
             </a>
 
-        
+            <a
+  href="/FarooqSultan0_CV.pdf"
+  download
+  className="bg-white text-black px-6 py-3 rounded-full hover:bg-gray-200 transition duration-300"
+>
+  Download CV
+</a>
 
           </div>
         </motion.div>
@@ -80,11 +89,13 @@ function Hero() {
           className="flex-1 flex justify-center"
         >
           <div className="p-4 rounded-3xl bg-white/10 backdrop-blur-md shadow-2xl border border-white/10">
+
             <img
               src={profile}
-              alt="profile"
-              className="w-64 h-64 object-cover rounded-2xl"
+              alt="Farooq Sultan"
+              className="w-64 h-64 md:w-80 md:h-80 object-cover rounded-2xl"
             />
+
           </div>
         </motion.div>
 

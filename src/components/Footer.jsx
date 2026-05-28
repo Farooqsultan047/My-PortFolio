@@ -3,6 +3,7 @@ import {
   FaGithub,
   FaLinkedin,
   FaInstagram,
+  FaWhatsapp,
   FaArrowUp,
 } from "react-icons/fa";
 
@@ -93,6 +94,14 @@ function Footer() {
                 <FaGithub size={20} />
               </a>
 
+                <a
+               href="https://wa.me/923121421989"
+                target="_blank"
+                className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-blue-500 transition"
+              >
+                <FaWhatsapp size={20} />
+              </a>
+              
               <a
                 href="https://linkedin.com/in/farooqsultan047"
                 target="_blank"

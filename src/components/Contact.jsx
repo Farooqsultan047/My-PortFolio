@@ -1,4 +1,3 @@
-
 import {
   FaEnvelope,
   FaPhoneAlt,
@@ -6,18 +5,18 @@ import {
   FaGithub,
   FaLinkedin,
 } from "react-icons/fa";
+import { motion } from "framer-motion";
 
 function Contact() {
   return (
     <section
       id="contact"
-      className="min-h-screen bg-gradient-to-b from-black via-gray-950 to-black text-white py-24 px-6"
+      className="min-h-screen bg-black text-white py-24 px-6"
     >
       <div className="max-w-7xl mx-auto">
 
         {/* HEADING */}
         <div className="text-center mb-16">
-
           <p className="text-blue-400 uppercase tracking-[6px] text-sm mb-3">
             Contact
           </p>
@@ -27,153 +26,111 @@ function Contact() {
           </h2>
 
           <p className="text-gray-400 mt-4 max-w-2xl mx-auto">
-            Feel free to contact me for collaboration, projects,
-            internships, or freelance opportunities.
+            Let's collaborate on projects, internships, or freelance work.
+            Feel free to reach out anytime.
           </p>
         </div>
 
-        {/* CONTACT CONTENT */}
-        <div className="grid lg:grid-cols-2 gap-10 items-start">
+        {/* GRID */}
+        <div className="grid lg:grid-cols-2 gap-12 items-start">
 
           {/* LEFT SIDE */}
           <div className="space-y-6">
 
-            {/* CARD */}
-            <div className="bg-white/5 border border-white/10 rounded-3xl p-6 backdrop-blur-lg">
-
-              <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 text-xl">
-                  <FaEnvelope />
+            {[
+              {
+                icon: <FaEnvelope />,
+                title: "Email",
+                value: "farooqsultan047@gmail.com",
+                color: "text-blue-400",
+                bg: "bg-blue-500/10",
+              },
+              {
+                icon: <FaPhoneAlt />,
+                title: "Phone",
+                value: "+92 312 1421989",
+                color: "text-green-400",
+                bg: "bg-green-500/10",
+              },
+              {
+                icon: <FaMapMarkerAlt />,
+                title: "Location",
+                value: "Talagang, Pakistan",
+                color: "text-red-400",
+                bg: "bg-red-500/10",
+              },
+            ].map((item, i) => (
+              <motion.div
+                key={i}
+                whileHover={{ scale: 1.03 }}
+                className="flex items-center gap-5 p-6 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md hover:border-blue-500 transition"
+              >
+                <div className={`w-14 h-14 flex items-center justify-center rounded-full text-xl ${item.bg} ${item.color}`}>
+                  {item.icon}
                 </div>
 
                 <div>
-                  <h3 className="text-xl font-semibold">
-                    Email
-                  </h3>
-
-                  <p className="text-gray-400">
-                    farooqsultan047@gmail.com
-                  </p>
+                  <h3 className="text-lg font-semibold">{item.title}</h3>
+                  <p className="text-gray-400">{item.value}</p>
                 </div>
-              </div>
-            </div>
+              </motion.div>
+            ))}
 
-            {/* PHONE */}
-            <div className="bg-white/5 border border-white/10 rounded-3xl p-6 backdrop-blur-lg">
-
-              <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-full bg-green-500/20 flex items-center justify-center text-green-400 text-xl">
-                  <FaPhoneAlt />
-                </div>
-
-                <div>
-                  <h3 className="text-xl font-semibold">
-                    Phone
-                  </h3>
-
-                  <p className="text-gray-400">
-                    +92 312 1421989
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* LOCATION */}
-            <div className="bg-white/5 border border-white/10 rounded-3xl p-6 backdrop-blur-lg">
-
-              <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-full bg-red-500/20 flex items-center justify-center text-red-400 text-xl">
-                  <FaMapMarkerAlt />
-                </div>
-
-                <div>
-                  <h3 className="text-xl font-semibold">
-                    Location
-                  </h3>
-
-                  <p className="text-gray-400">
-                    Talagang, Pakistan
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* SOCIAL LINKS */}
+            {/* SOCIAL */}
             <div className="flex gap-4 pt-4">
-
               <a
-                href="https://github.com/farooqsutan047"
+                href="https://github.com/"
                 target="_blank"
-                className="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center hover:bg-blue-500 transition duration-300 text-xl"
+                className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-blue-500 transition"
               >
                 <FaGithub />
               </a>
 
               <a
-                href="https://linkedin.com/in/farooqsultan047"
+                href="https://linkedin.com/"
                 target="_blank"
-                className="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center hover:bg-blue-500 transition duration-300 text-xl"
+                className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-blue-500 transition"
               >
                 <FaLinkedin />
               </a>
-
             </div>
           </div>
 
-          {/* RIGHT SIDE FORM */}
-          <div className="bg-white/5 border border-white/10 rounded-3xl p-8 backdrop-blur-lg">
+          {/* RIGHT FORM */}
+          <motion.div
+            whileHover={{ scale: 1.01 }}
+            className="p-8 rounded-2xl border border-white/10 bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-lg shadow-xl"
+          >
+            <form className="space-y-5">
 
-            <form className="space-y-6">
+              <input
+                type="text"
+                placeholder="Your Name"
+                className="w-full p-4 rounded-xl bg-black/40 border border-white/10 focus:border-blue-500 outline-none"
+              />
 
-              {/* NAME */}
-              <div>
-                <label className="block text-sm text-gray-400 mb-2">
-                  Full Name
-                </label>
+              <input
+                type="email"
+                placeholder="Your Email"
+                className="w-full p-4 rounded-xl bg-black/40 border border-white/10 focus:border-blue-500 outline-none"
+              />
 
-                <input
-                  type="text"
-                  placeholder="Enter your name"
-                  className="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-blue-500"
-                />
-              </div>
+              <textarea
+                rows="5"
+                placeholder="Your Message"
+                className="w-full p-4 rounded-xl bg-black/40 border border-white/10 focus:border-blue-500 outline-none resize-none"
+              />
 
-              {/* EMAIL */}
-              <div>
-                <label className="block text-sm text-gray-400 mb-2">
-                  Email Address
-                </label>
-
-                <input
-                  type="email"
-                  placeholder="Enter your email"
-                  className="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-blue-500"
-                />
-              </div>
-
-              {/* MESSAGE */}
-              <div>
-                <label className="block text-sm text-gray-400 mb-2">
-                  Message
-                </label>
-
-                <textarea
-                  rows="5"
-                  placeholder="Write your message..."
-                  className="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-blue-500 resize-none"
-                ></textarea>
-              </div>
-
-              {/* BUTTON */}
               <button
                 type="submit"
-                className="w-full bg-blue-500 hover:bg-blue-600 py-3 rounded-xl font-semibold transition duration-300"
+                className="w-full py-4 rounded-xl bg-blue-500 hover:bg-blue-600 font-semibold transition shadow-lg"
               >
                 Send Message
               </button>
 
             </form>
-          </div>
+          </motion.div>
+
         </div>
       </div>
     </section>
@@ -181,4 +138,3 @@ function Contact() {
 }
 
 export default Contact;
-
